@@ -1,0 +1,14 @@
+[project]
+name = "wtad"
+version = "0.1.0"
+description = "風塔感測器異常偵測 (Wind Tower Anomaly Detection)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: 需要存取完整原始資料的測試",
+]
+
+[tool.setuptools.packages.find]
+include = ["wtad*"]

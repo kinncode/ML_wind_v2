@@ -1,0 +1,33 @@
+# graphify 掃描範圍。gitignore 語法。
+#
+# 這個檔案的用途：把知識圖譜的語料鎖定在「程式碼 + 設計文件」。
+# 沒有它的話，下一次 `graphify update .` 會重新掃到下面這些東西，
+# 其中 raw data/*.txt 是 0.92 GB 的逐秒數值列（約 2,100 萬字），
+# 會被誤判成文件並送進語意抽取——非常慢、非常貴，而且抽出來的
+# 「實體」只會是時間戳與浮點數。
+
+# 1 Hz 原始感測器資料。.txt 那幾個月會被當成文件，.csv 不會，但一併排除。
+raw data/
+
+# 中繼與特徵資料（parquet，本來就不是文字）
+data/
+
+# 產出物：圖表 PNG（每張要一個 vision subagent）、產生的 HTML 報告、
+# 以及由 CSV 直接產生的表格。這些都是 README 與專案報告已經描述過的結果，
+# 放進圖譜只會稀釋訊號。
+reports/figures/
+reports/tables/
+reports/*.html
+reports/*.docx
+reports/*.pptx
+
+# Claude Code 的設定與技能檔：graphify 自己安裝進來的技能說明、
+# 以及 settings.json / settings.local.json。這些是工具設定，
+# 不是本專案的知識，不應該混進本專案的圖譜。
+# （根目錄的 CLAUDE.md 不受影響，它有被收進語料。）
+.claude/
+
+# 快取與暫存
+.pytest_cache/
+__pycache__/
+graphify-out/

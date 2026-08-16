@@ -1,0 +1,205 @@
+# 風塔感測器異常偵測 — 專案設定
+# 所有常數集中在這裡，程式碼不硬編數字。
+
+paths:
+  raw_dir: "raw data"
+  interim_dir: "data/interim"
+  features_dir: "data/features"
+  reports_dir: "reports"
+
+# TOA5 欄位。66 檔欄序已實測完全一致，因此一律以此清單覆寫檔頭字串。
+columns:
+  - TIMESTAMP
+  - RECORD
+  - WS_100E
+  - WS_100W
+  - WS_69W
+  - WS_38W
+  - WD_97
+  - WD_35
+  - AT_95
+  - RH_95
+  - BP_93
+
+channels:
+  wind_speed: [WS_100E, WS_100W, WS_69W, WS_38W]
+  wind_dir:   [WD_97, WD_35]
+  scalar:     [AT_95, RH_95, BP_93]
+
+# 量測高度 (m)，用於剪力指數計算
+heights:
+  WS_100E: 100.0
+  WS_100W: 100.0
+  WS_69W: 69.0
+  WS_38W: 38.0
+
+# 主要風向通道（100 m 附近）
+primary_wd: WD_97
+
+# 百米冗餘對
+redundant_pair: [WS_100E, WS_100W]
+
+# 1 Hz 物理範圍檢查
+qc_ranges:
+  WS_100E: [0.0, 75.0]
+  WS_100W: [0.0, 75.0]
+  WS_69W:  [0.0, 75.0]
+  WS_38W:  [0.0, 75.0]
+  WD_97:   [0.0, 360.0]
+  WD_35:   [0.0, 360.0]
+  AT_95:   [-10.0, 45.0]
+  RH_95:   [0.0, 100.0]
+  BP_93:   [950.0, 1050.0]
+
+qc:
+  stuck_min_run_ws: 60      # 秒；風速/風向連續同值視為卡值
+  stuck_min_run_scalar: 600 # 秒；溫濕壓變化慢，門檻放寬
+  spike_max_dws: 5.0        # m/s per second
+
+# 儀器時期 (era)。
+# 候選邊界來自 TOA5 檔頭的 logger 程式簽章，但只有在資料上真的出現斷點的才採用。
+# 實測：2018-08 與 2019-04 的程式變更「沒有」造成資料斷點（四通道 floor 完全相同），
+# 只有 2019-08-26 是真的 regime change（四個通道 floor 同時改變 + logger OS 升級）。
+eras:
+  - name: pre_2019recal
+    start: "2016-03-01"
+    end:   "2019-08-26"    # 不含當日
+    floors: {WS_100E: 0.241, WS_100W: 0.231, WS_69W: 0.249, WS_38W: 0.231}
+  - name: post_2019recal
+    start: "2019-08-26"    # 含當日
+    end:   "2022-01-01"
+    floors: {WS_100E: 0.264, WS_100W: 0.235, WS_69W: 0.244, WS_38W: 0.247}
+
+features:
+  window: "10min"
+  min_valid_frac: 0.8       # 該窗有效樣本率低於此則整窗標為不可用
+  gust_window_s: 3
+
+# 塔影扇區（僅供繪圖與診斷標註；校正是靠情境分層標準化完成的）
+tower_shadow:
+  WS_100E: [240.0, 300.0]   # 西風時東臂在塔尾流中
+  WS_100W: [60.0, 120.0]    # 東風時西臂被遮蔽
+
+# 情境分層標準化的分層網格
+normalize:
+  # 15 度 = 24 個扇區。塔影在尾流邊緣變化很陡（250 度時比值還是 1.0，
+  # 280 度已掉到 0.895），扇區太寬的話同一組內部仍殘留系統性偏差。
+  # 實測以 10 度細格檢視 pair_ratio 標準化後的殘留：
+  #   30 度扇區 -> 殘留 max|mean| = 3.78（等於憑空製造 3.8 sigma 的方向性偏誤）
+  #   15 度扇區 -> 1.16
+  #   10 度扇區 -> 0.92（再細下去邊際效益低，且每組樣本變少）
+  wd_sector_deg: 15
+  speed_bins: [0.0, 4.0, 8.0, 100.0]   # 3 級
+  season_map: {12: w, 1: w, 2: w, 3: w, 4: s, 5: s, 6: s, 7: s, 8: s, 9: s, 10: w, 11: w}
+  min_group_n: 200          # 組樣本不足則退回較粗分層
+
+models:
+  random_state: 42        # 固定亂數種子，確保結果可重現
+
+  isolation_forest:
+    # --- 影響最大的參數 ---
+    #
+    # max_samples：每棵樹用多少樣本來建。這是本專案影響最大的參數。
+    # sklearn 預設 256 會讓每棵樹深度只有約 log2(256)=8 層。我們有 78 個特徵，
+    # 而單通道故障的訊號往往只集中在一兩欄（例如卡值只推高 *_maxrun），
+    # 淺樹大多數根本切不到那一欄，分數就被平均稀釋掉。
+    # 實測（其餘固定）：
+    #   256   -> PR-AUC 0.261, F1 0.174, 2.3s
+    #   1024  -> PR-AUC 0.391, F1 0.235, 2.9s
+    #   4096  -> PR-AUC 0.504, F1 0.310, 4.3s
+    #   16384 -> PR-AUC 0.582, F1 0.342, 5.8s
+    #   65536 -> PR-AUC 0.637, F1 0.369, 6.1s   <- 採用
+    # 可填整數、浮點數(視為比例)，或 "auto"（等同 min(256, n_samples)）。
+    max_samples: 65536
+
+    # n_estimators：樹的數量。
+    # 實測 50 / 100 / 300 / 600 -> PR-AUC 0.502 / 0.503 / 0.503 / 0.512。
+    # 對照組：固定所有參數只改 random_state，PR-AUC 就有 0.499~0.509 的擺動。
+    # 也就是說**整段掃描的差異幾乎都在隨機雜訊裡**，加樹買不到準確度。
+    # 維持 300 只是為了分數穩定；想省時間改 100 完全可以（6.2s -> 2.3s）。
+    n_estimators: 300
+
+    # max_features：每棵樹隨機取用幾個特徵（<=1 視為比例，>1 視為個數）。
+    # 原本猜想「訊號稀疏時把特徵調少、讓每棵樹更專精」會有幫助 —— 實測是錯的：
+    #   0.2 / 0.4 / 0.6 / 0.8 / 1.0 -> PR-AUC 0.490 / 0.498 / 0.483 / 0.495 / 0.503
+    #   卡值 recall                 -> 0.176 / 0.202 / 0.220 / 0.131 / 0.299
+    # 調小反而更差，因為能看到那一欄關鍵特徵的樹變得更少。
+    # 而且 1.0 還是最快的（6.5s vs 0.8 的 11.0s）—— sklearn 在 max_features=1.0
+    # 時會跳過特徵抽樣的額外成本。維持預設 1.0。
+    max_features: 1.0
+
+    # bootstrap：抽樣是否放回。預設 false。
+    bootstrap: false
+
+    # contamination：預期的異常比例。
+    # 注意本專案**不使用**它來決定門檻 —— 我們用 evaluate 裡的警報預算
+    # (threshold_at_rate) 統一對三個模型取分位數門檻，這樣比較才公平。
+    # 這個值只影響 model.predict() 的 -1/1 輸出，我們沒用到。
+    # 保留 "auto" 即可；除非你要直接用 predict()。
+    contamination: auto
+
+    n_jobs: -1              # -1 = 用滿所有核心
+
+  extended_isolation_forest:
+    # Extended Isolation Forest (Hariri et al. 2018)。
+    # 與標準 IF 唯一的差別：切分用「隨機法向量 + 隨機截距」的斜超平面，
+    # 而非「隨機選一欄 + 隨機門檻」的軸平行超平面。
+    #
+    # 優勢從哪裡來：實測結果是「維度」，不是「特徵相關性」。
+    # （scripts/07_eif_advantage.py 掃過 |r| 0.00~0.99 的真實特徵對，
+    #   斜切增益一律接近 0；改掃維度才看到 d=2 的 -0.005 一路升到 d=78 的 +0.065。）
+    # 一刀軸平行只用到 d 個特徵中的 1 個，隨機切中帶訊號那欄的機率約 1/d；
+    # 斜切的法向量在每個特徵上都有分量，維度越高越划算。約 d=16 之後才穩定領先。
+    #
+    # extension_level：法向量的非零座標數 = extension_level + 1
+    #   0      -> 只有 1 個非零，退化成標準 IF（已驗證與 sklearn 幾乎一致）
+    #   auto   -> d-1，全部非零，論文的「完全延伸」
+    # 這是 EIF 最主要的超參數，可用 05_tune.py 掃描。
+    extension_level: auto
+
+    # 與 isolation_forest 保持相同，比較才公平
+    n_estimators: 300
+    max_samples: 65536
+
+    # 注意：本實作是 numpy 向量化，不是編譯過的 C。
+    # 300 棵樹在 279k x 78 上約需 fit 4 分鐘 + score 4.5 分鐘，
+    # 比 sklearn 的 IsolationForest 慢約 40 倍。這是實作差異，不是演算法差異。
+
+  ocsvm:
+    # 標準 OneClassSVM 是 O(n^2)~O(n^3)，285k 列跑不完，
+    # 改用 Nystroem 核近似 + SGDOneClassSVM（sklearn 官方建議的線性時間做法）。
+    #
+    # nystroem_components：核近似的維度。越大越接近精確 RBF，成本線性增加。
+    # 實測 300 維時與精確 RBF 的 Spearman rho = 0.95，已足夠。
+    nystroem_components: 300
+
+    # gamma：RBF 核寬度。越大代表決策邊界越貼合訓練點（越容易過擬合）。
+    gamma: 0.1
+
+    # nu：容許多少比例的訓練樣本落在邊界外，大致等於預期異常比例上限。
+    nu: 0.05
+
+    # 精確 RBF OCSVM 的 sanity check 子樣本數。
+    # 太大會很慢（O(n^2)），20000 已足以驗證近似沒失真。
+    sanity_check_subsample: 20000
+
+# 乾淨參考期：用於 (a) R2 訓練策略 (b) 合成故障注入的底稿
+clean_period:
+  start: "2017-01-01"
+  end:   "2019-01-01"
+
+inject:
+  seed: 42
+  n_episodes_per_cell: 40       # 每 (故障類型 × 嚴重度) 的注入次數
+  episode_len_windows: [3, 36]  # 30 分鐘 ~ 6 小時（以 10 分鐘窗計）
+  severities:
+    # 卡值沒有「幅度」可以調，它的嚴重度就是**持續多久**。
+    # 所以這裡的數值直接是持續的 10 分鐘窗數：1 窗=10 分、3 窗=30 分、12 窗=2 小時。
+    # 這樣偵測極限曲線才有意義 —— 它回答「凍結要持續多久才抓得到」。
+    stuck:  [1, 3, 12]
+    drift:  [0.02, 0.05, 0.10]     # 乘性漂移最終幅度 2% / 5% / 10%
+    noise:  [1.5, 3.0, 6.0]        # 雜訊標準差放大倍率
+
+evaluate:
+  # 事件層級比對：預測事件與真實事件只要有重疊即算命中
+  min_overlap_windows: 1

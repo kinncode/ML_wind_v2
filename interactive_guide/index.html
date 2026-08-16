@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WTAD 風塔感測器無監督異常偵測 — 互動式教學系統</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="nav-logo-badge">W</div>
+      <div class="nav-title-group">
+        <h1>WTAD 風塔異常偵測</h1>
+        <span>BSMI Offshore Mast • Unsupervised Anomaly Detection</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a class="nav-link active" data-tab="tab-pipeline"><span>🚀</span> 端到端動態流程</a>
+      <a class="nav-link" data-tab="tab-models"><span>🤖</span> 四大模型深度剖析</a>
+      <a class="nav-link" data-tab="tab-simulators"><span>🧪</span> 物理互動模擬實驗室</a>
+      <a class="nav-link" data-tab="tab-acceptance"><span>🏆</span> 真實驗收與發現</a>
+      <a class="nav-link" data-tab="tab-tuning"><span>🔬</span> 調參與工程啟示</a>
+      <a class="nav-link" data-tab="tab-gallery"><span>📊</span> 成果圖表庫</a>
+      <a class="nav-link" data-tab="tab-quiz"><span>📝</span> 觀念挑戰測驗</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle-btn" id="themeToggleBtn" title="切換深淺色模式">☀️</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- Hero Section -->
+    <section class="glass-panel hero-section glow-border">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>無標籤實測挑戰 • 物理驅動機器學習 • 動態流程模擬</span>
+      </div>
+      <h2 class="hero-title">從 1.67 億筆 1 Hz 風塔資料中<br>揪出隱蔽感測器故障</h2>
+      <p class="hero-lead">
+        BSMI 測風塔 66 個月海量量測資料，<strong>完全無故障標籤</strong>且表面極度乾淨（NaN ≈ 0%）。
+        本專案以<strong>物理一致性</strong>與<strong>情境分層 Robust Z 標準化</strong>為核心，
+        設計並實作 7 大階段管線與 4 類模型，成功在未知標籤下獨立重新發現全部真實歷史事件！
+      </p>
+
+      <div class="hero-stats-row">
+        <div class="stat-pill">
+          <span class="stat-pill-num">66 檔</span>
+          <span class="stat-pill-label">2016-03 ~ 2021-10 (缺2月)</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-num">1.67 億筆</span>
+          <span class="stat-pill-label">1 Hz 原始連續量測</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-num">285,189</span>
+          <span class="stat-pill-label">10分鐘窗 (97.8% 可用)</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-num">0 個標籤</span>
+          <span class="stat-pill-label">無監督物理一致性學習</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-num" style="color:var(--accent-teal)">5 / 5 全過</span>
+          <span class="stat-pill-label">真實歷史事件驗收通過率</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page Level Tabs -->
+    <div class="section-nav-tabs">
+      <button class="tab-btn active" data-tab="tab-pipeline"><span>🚀</span> 端到端動態流程 (A → Z)</button>
+      <button class="tab-btn" data-tab="tab-models"><span>🤖</span> 四大模型深度剖析 (Model Architectures)</button>
+      <button class="tab-btn" data-tab="tab-simulators"><span>🧪</span> 物理互動模擬實驗室</button>
+      <button class="tab-btn" data-tab="tab-acceptance"><span>🏆</span> 真實事件驗收與推翻發現</button>
+      <button class="tab-btn" data-tab="tab-tuning"><span>🔬</span> 調參實驗與工程洞察</button>
+      <button class="tab-btn" data-tab="tab-gallery"><span>📊</span> 完整成果圖庫 (15張)</button>
+      <button class="tab-btn" data-tab="tab-quiz"><span>📝</span> 觀念挑戰測驗 (8題)</button>
+    </div>
+
+    <!-- =========================================================================
+         TAB 1: 7-Stage Pipeline Explorer with Dynamic Stream Player
+         ========================================================================= -->
+    <section class="tab-content-pane active" id="tab-pipeline">
+      
+      <!-- Dynamic Flow Player Panel -->
+      <div class="glass-panel flow-player-panel glow-border">
+        <div class="flow-player-header">
+          <div>
+            <span class="stage-tag-badge">LIVE STREAM SIMULATION</span>
+            <h3 style="font-size: 1.35rem; margin-top: 6px;">⚡ 全流程端到端動態資料流推論模擬器</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 2px;">
+              選擇不同的物理時段情境，點擊播放，觀察單筆 1 Hz 資料如何經歷 Resampling、QC、分層標準化與 4 款模型即時推論：
+            </p>
+          </div>
+
+          <div class="flow-player-controls">
+            <select id="scenarioSelector" style="background:var(--bg-surface-elevated);color:var(--text-primary);padding:9px 14px;border:1px solid var(--border-active);border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.9rem;font-weight:600;"></select>
+            <button class="flow-btn-primary" id="btnPlayFlow">▶️ 啟動端到端動態推論</button>
+            <button class="action-btn" id="btnStepFlow" title="逐步單步執行" style="width:auto;padding:0 14px;">⏭️ 單步</button>
+            <button class="action-btn" id="btnResetFlow" title="重置重來">🔄</button>
+          </div>
+        </div>
+
+        <!-- Animated Flow Track Canvas -->
+        <div class="flow-track-container">
+          <canvas id="canvasFlowTrack" width="1200" height="180"></canvas>
+        </div>
+
+        <!-- Flow Nodes Grid -->
+        <div class="flow-nodes-row">
+          <div class="flow-node-box" id="node1">
+            <strong style="font-size:0.85rem;color:var(--accent-cyan);">1. 原始 1 Hz 讀取</strong>
+            <p style="font-size:0.75rem;color:var(--text-muted);">Campbell TOA5 串流</p>
+          </div>
+          <div class="flow-node-box" id="node2">
+            <strong style="font-size:0.85rem;color:var(--accent-cyan);">2. 10分聚合 & QC</strong>
+            <p style="font-size:0.75rem;color:var(--text-muted);">Circular 風向 + 冗餘對</p>
+          </div>
+          <div class="flow-node-box" id="node3">
+            <strong style="font-size:0.85rem;color:var(--accent-cyan);">3. 情境分層標準化</strong>
+            <p style="font-size:0.75rem;color:var(--text-muted);">era × 15°扇區 Robust Z</p>
+          </div>
+          <div class="flow-node-box" id="node4">
+            <strong style="font-size:0.85rem;color:var(--accent-cyan);">4. 四大模型平行評分</strong>
+            <p style="font-size:0.75rem;color:var(--text-muted);">IF / EIF / OCSVM / Base</p>
+          </div>
+          <div class="flow-node-box" id="node5">
+            <strong style="font-size:0.85rem;color:var(--accent-cyan);">5. 1% 預算警報裁決</strong>
+            <p style="font-size:0.75rem;color:var(--text-muted);">事件層級警報輸出</p>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Monitor -->
+        <div class="flow-telemetry-grid">
+          <div class="telemetry-card">
+            <h5>📡 原始 1 Hz 訊號遙測</h5>
+            <div id="telemRaw"></div>
+          </div>
+          <div class="telemetry-card">
+            <h5>📐 10 分鐘物理特徵</h5>
+            <div id="telemFeat"></div>
+          </div>
+          <div class="telemetry-card">
+            <h5>⚖️ 情境分層 Robust Z</h5>
+            <div id="telemNorm"></div>
+          </div>
+          <div class="telemetry-card">
+            <h5>🤖 四模型即時分數</h5>
+            <div id="telemScore"></div>
+          </div>
+          <div class="telemetry-card" style="border-left: 3px solid var(--accent-primary);">
+            <h5>🚨 警報決策與物理診斷</h5>
+            <div id="telemAlert"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-tag">Stage-by-Stage Architecture</div>
+        <h2>7 大階段詳細作法與實作關鍵 (A → Z)</h2>
+        <p>點選下方各階段按鈕，切換瀏覽各階段的程式碼模組、輸入輸出與關鍵工程決策：</p>
+      </div>
+
+      <!-- Pipeline Stepper -->
+      <div class="pipeline-stepper" id="pipelineStepper"></div>
+
+      <!-- Stage Detail Box -->
+      <div class="stage-detail-container" id="stageDetailBox"></div>
+
+      <!-- Quick Summary Table -->
+      <div class="glass-panel" style="padding: 24px; margin-top: 24px;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 14px;">📋 階段交接與職責全景表 (兩端只靠檔案解耦)</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--border-subtle); color: var(--text-accent);">
+                <th style="padding: 10px 12px;">階段</th>
+                <th style="padding: 10px 12px;">驅動腳本</th>
+                <th style="padding: 10px 12px;">核心模組</th>
+                <th style="padding: 10px 12px;">輸入 ➔ 輸出</th>
+                <th style="padding: 10px 12px;">最關鍵工程決策</th>
+              </tr>
+            </thead>
+            <tbody style="color: var(--text-secondary);">
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 10px 12px; font-weight: 700; color: var(--text-primary);">1 讀取</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono); color: var(--accent-cyan);">01_ingest.py</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono);">wtad/io.py</td>
+                <td style="padding: 10px 12px;">66 CSV ➔ 逐月 Parquet (2.8 GB)</td>
+                <td style="padding: 10px 12px;">不信任檔頭，自動掃描定位時間戳；掛載 handler 隔離壞列</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 10px 12px; font-weight: 700; color: var(--text-primary);">2 特徵</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono); color: var(--accent-cyan);">02_features.py</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono);">wtad/features.py</td>
+                <td style="padding: 10px 12px;">1 Hz ➔ 10 分鐘 93 欄特徵表</td>
+                <td style="padding: 10px 12px;">風向必用 Circular 向量統計；百米冗餘對物理特徵；靜風判定</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 10px 12px; font-weight: 700; color: var(--text-primary);">3 標準化</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono); color: var(--text-muted);">(被 4/5 呼叫)</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono);">wtad/normalize.py</td>
+                <td style="padding: 10px 12px;">93 欄 ➔ 78 欄 robust z</td>
+                <td style="padding: 10px 12px;">(era × 15°扇區 × 風速 × 季節) 分層；中位數與 MAD 防離群</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 10px 12px; font-weight: 700; color: var(--text-primary);">4 模型</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono); color: var(--accent-cyan);">03_train_eval.py</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono);">wtad/models.py</td>
+                <td style="padding: 10px 12px;">z 特徵 ➔ 異常分數</td>
+                <td style="padding: 10px 12px;">4 款模型共用介面；OCSVM 用 Nystroem 線性時間近似</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 10px 12px; font-weight: 700; color: var(--text-primary);">5 評估</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono); color: var(--accent-cyan);">03_train_eval.py</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono);">inject.py / evaluate.py</td>
+                <td style="padding: 10px 12px;">1 Hz 注入 ➔ 事件級指標</td>
+                <td style="padding: 10px 12px;">在 1 Hz 注入重算特徵（嚴禁偷看答案）；事件級 F1 與 1% 預算</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 10px 12px; font-weight: 700; color: var(--text-primary);">6 驗收</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono); color: var(--accent-cyan);">04_report.py</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono);">wtad/plots.py</td>
+                <td style="padding: 10px 12px;">全 66 個月 ➔ 5 大驗收項</td>
+                <td style="padding: 10px 12px;">區分 era-aware (正式防淹沒) 與 era-blind (無知重新發現)</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 12px; font-weight: 700; color: var(--text-primary);">7 報告</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono); color: var(--accent-cyan);">05_tune.py / 06_build_report.py</td>
+                <td style="padding: 10px 12px; font-family: var(--font-mono);">wtad/plots.py</td>
+                <td style="padding: 10px 12px;">CSV ➔ 單檔 HTML 報告</td>
+                <td style="padding: 10px 12px;">量測種子雜訊基準線；內嵌 15 張高解析圖表一鍵重現</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 2: Deep Model Architectures
+         ========================================================================= -->
+    <section class="tab-content-pane" id="tab-models">
+      <div class="section-header">
+        <div class="section-tag">Deep Algorithmic Mechanisms</div>
+        <h2>四大模型底層演算法機制與視覺化解析</h2>
+        <p>深入探討各模型如何對 78 維特徵進行數學建模、空間切割與核映射，並剖析其優劣與適用場景：</p>
+      </div>
+
+      <!-- Deep Model Cards Grid -->
+      <div class="model-arch-grid" id="deepModelContainer"></div>
+
+      <!-- Interactive Model Visualizers Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; margin-top: 28px;">
+        
+        <!-- Visualizer 1: Baseline Waterfall -->
+        <div class="glass-panel sim-box">
+          <div class="sim-title">
+            <span>📊 基準線機制: 特徵貢獻度瀑布圖</span>
+            <span class="badge" style="background:var(--model-baseline)">Baseline Z</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+            基準線取 78 欄 robust z 絕對值最大者 <code>max(|z|)</code>。下圖展示東臂卡值時各通道特徵的偏離貢獻：
+          </p>
+          <div class="sim-canvas-container" style="height: 230px;">
+            <canvas id="canvasBaselineWaterfall" width="400" height="230"></canvas>
+          </div>
+        </div>
+
+        <!-- Visualizer 2: iTree Structure -->
+        <div class="glass-panel sim-box">
+          <div class="sim-title">
+            <span>🌳 孤立森林機制: iTree 節點孤立路徑</span>
+            <span class="badge" style="background:var(--model-iforest)">IForest Path</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+            異常點在樹深僅 $h=2$ 時即被隨機切割孤立，路徑遠短於正常密集樣本，異常分數逼近 1.0：
+          </p>
+          <div class="sim-canvas-container" style="height: 230px;">
+            <canvas id="canvasITree" width="400" height="230"></canvas>
+          </div>
+        </div>
+
+        <!-- Visualizer 3: Nystroem Kernel Mapping -->
+        <div class="glass-panel sim-box">
+          <div class="sim-title">
+            <span>⚡ OCSVM 機制: Nystroem 300維核映射</span>
+            <span class="badge" style="background:var(--model-ocsvm)">Nystroem SGD</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+            以 300 個隨機基準點構造低秩核空間 $Z(x)$，在線性時間內以 SGD 超平面包覆正常分佈：
+          </p>
+          <div class="sim-canvas-container" style="height: 230px;">
+            <canvas id="canvasNystroem" width="400" height="230"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Performance Metrics Summary Grid -->
+      <div class="section-header" style="margin-top: 36px;">
+        <div class="section-tag">R1 All Data Benchmark</div>
+        <h3>四大模型 1% 警報預算性能量化比較</h3>
+      </div>
+      <div class="model-grid" id="modelCardsContainer"></div>
+
+      <!-- The Great Paradox Banner -->
+      <div class="glass-panel" style="padding: 24px; margin-bottom: 28px; border-left: 4px solid var(--accent-amber);">
+        <h3 style="font-size: 1.2rem; color: var(--accent-amber); margin-bottom: 8px;">💡 本專案最核心的反直覺發現：『最好的模型取決於任務』</h3>
+        <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.65;">
+          四個模型各自贏在不同戰場，沒有任何一個模型在所有指標上全面統治：
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px;">
+          <div style="background: var(--bg-surface-elevated); padding: 12px 14px; border-radius: var(--radius-sm);">
+            <div style="font-size: 0.78rem; color: var(--text-muted);">合成故障整體 F1 冠軍</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--model-eif);">Extended IF (0.524)</div>
+          </div>
+          <div style="background: var(--bg-surface-elevated); padding: 12px 14px; border-radius: var(--radius-sm);">
+            <div style="font-size: 0.78rem; color: var(--text-muted);">合成故障 PR-AUC / Recall 冠軍</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--model-ocsvm);">One-Class SVM (0.513 / 0.672)</div>
+          </div>
+          <div style="background: var(--bg-surface-elevated); padding: 12px 14px; border-radius: var(--radius-sm);">
+            <div style="font-size: 0.78rem; color: var(--text-muted);">真實歷史事件驗收唯一全過</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--model-iforest);">Isolation Forest (3/3 項目)</div>
+          </div>
+          <div style="background: var(--bg-surface-elevated); padding: 12px 14px; border-radius: var(--radius-sm);">
+            <div style="font-size: 0.78rem; color: var(--text-muted);">增益漂移 (最難故障) 冠軍</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--model-ocsvm);">One-Class SVM (45.0%)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 3: Interactive Simulation Labs
+         ========================================================================= -->
+    <section class="tab-content-pane" id="tab-simulators">
+      <div class="section-header">
+        <div class="section-tag">Interactive Mathematical & Physical Laboratories</div>
+        <h2>物理與演算法互動模擬實驗室</h2>
+        <p>親手操作各項關鍵參數，直觀感受風向圓形統計、塔影效應極座標消除、EIF 斜超平面切割與 1 Hz 故障注入：</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px;">
+
+        <!-- Sim 1: Circular Wind Angle Math -->
+        <div class="glass-panel sim-box">
+          <div class="sim-title">
+            <span>🧭 模擬 1: 風向圓形統計 vs 算術平均陷阱</span>
+            <span class="badge">Circular Stats</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+            調整兩支感測器的風向角度（如 350° 與 10°），觀察算術平均為何會算出荒謬的 180°（南風），而向量平均與 <code>_wrap360</code> 如何完美解決：
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group">
+              <label>角度 1 (θ₁):</label>
+              <input type="range" id="circAngle1" min="0" max="360" value="350">
+              <span class="control-value" id="circVal1">350°</span>
+            </div>
+            <div class="control-group">
+              <label>角度 2 (θ₂):</label>
+              <input type="range" id="circAngle2" min="0" max="360" value="10">
+              <span class="control-value" id="circVal2">10°</span>
+            </div>
+          </div>
+
+          <div class="sim-canvas-container" style="height: 260px;">
+            <canvas id="canvasCircular" width="400" height="260"></canvas>
+          </div>
+
+          <div class="sim-metric-readouts">
+            <div class="readout-card">
+              <span class="readout-label">算術平均 (Arithmetic)</span>
+              <div class="readout-val" id="arithMeanResult" style="color:var(--accent-rose)">180.0°</div>
+            </div>
+            <div class="readout-card">
+              <span class="readout-label">向量平均 (Yamartino circ_mean)</span>
+              <div class="readout-val" id="circMeanResult" style="color:var(--accent-teal)">0.0°</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sim 2: Tower Shadow Polar Correction -->
+        <div class="glass-panel sim-box">
+          <div class="sim-title">
+            <span>🗼 模擬 2: 塔影效應 (Tower Shadow) 與 15° 扇區分層</span>
+            <span class="badge">Normalization</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+            轉動風向角度。當風自西邊（240°~300°）吹來時，東臂感測器處於尾流中，讀值天然偏低 ~10%。觀察情境分層如何將 −14σ 假異常壓降至 −1.16σ：
+          </p>
+
+          <div class="sim-controls">
+            <div class="control-group">
+              <label>來風方向 (Wind Direction):</label>
+              <input type="range" id="towerWdSlider" min="0" max="360" value="285">
+              <span class="control-value" id="towerWdVal">285°</span>
+            </div>
+          </div>
+
+          <div class="sim-canvas-container" style="height: 260px;">
+            <canvas id="canvasTowerShadow" width="400" height="260"></canvas>
+          </div>
+
+          <div class="sim-metric-readouts">
+            <div class="readout-card">
+              <span class="readout-label">百米 E/W 原始比值</span>
+              <div class="readout-val" id="rawRatioResult">0.895</div>
+            </div>
+            <div class="readout-card">
+              <span class="readout-label">未分層全域 Z 分數</span>
+              <div class="readout-val" id="globalZResult">-14.03 σ</div>
+            </div>
+            <div class="readout-card">
+              <span class="readout-label">15° 情境分層 Robust Z</span>
+              <div class="readout-val" id="stratZResult">-1.16 σ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sim 3: IF vs EIF Hyperplane Slices -->
+        <div class="glass-panel sim-box">
+          <div class="sim-title">
+            <span>⚔️ 模擬 3: IF 軸平行 vs EIF 斜超平面空間切割</span>
+            <span class="badge">EIF Slicing</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+            資料中 135 對高相關特徵形成斜向流形。軸平行切割需要階梯狀許多刀，EIF 隨機斜超平面 <code>(x-p)·n &le; 0</code> 一刀精準孤立異常：
+          </p>
+
+          <div class="sim-controls" style="flex-direction: row; justify-content: space-between;">
+            <select id="sliceModeSelect" style="background:var(--bg-input);color:var(--text-primary);padding:8px 12px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.88rem;">
+              <option value="eif">Extended IF (斜超平面切割)</option>
+              <option value="if">標準 Isolation Forest (軸平行切割)</option>
+            </select>
+            <button class="action-btn" id="btnGenerateSlices" style="width:auto;padding:0 16px;font-size:0.85rem;">🎲 隨機產生切割刀法</button>
+          </div>
+
+          <div class="sim-canvas-container" style="height: 260px;">
+            <canvas id="canvasEifSlice" width="400" height="260"></canvas>
+          </div>
+
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px; text-align: center;">
+            紅點為注入之離群異常點，藍點為正常樣本分佈
+          </div>
+        </div>
+
+        <!-- Sim 4: 2020-09 Calm Wind vs Stuck -->
+        <div class="glass-panel sim-box">
+          <div class="sim-title">
+            <span>🌬️ 模擬 4: 2020-09 靜風 (Calm Wind) vs 卡值診斷</span>
+            <span class="badge">QC Diagnostic</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+            四支風速計停在各自起動門檻（WS_100E 0.000, WS_100W 0.235, WS_69W 0.244, WS_38W 0.247），風向標 360° 亂轉。切換過濾器觀察 <code>maxrun_active</code> 的巨大威力：
+          </p>
+
+          <div class="sim-controls">
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+              <input type="checkbox" id="calmFilterToggle" checked style="accent-color:var(--accent-teal);width:18px;height:18px;">
+              <span>啟用 <code>maxrun_active</code>（排除起動門檻以下之自然靜風）</span>
+            </label>
+          </div>
+
+          <div class="sim-canvas-container" style="height: 260px;">
+            <canvas id="canvasCalmWind" width="400" height="260"></canvas>
+          </div>
+
+          <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 10px;">
+            💡 <strong>成效</strong>：最長 run 由 <strong>2,291 秒</strong> 驟降至 <strong>28 秒</strong>，消滅台灣夏季頻繁靜風產生的大量假警報。
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sim 5: 1 Hz Live Fault Injection Lab -->
+      <div class="glass-panel" style="margin-top: 28px; padding: 28px;">
+        <div class="sim-title" style="margin-bottom: 18px;">
+          <span>⚡ 實時故障注入與四模型評分推論實驗室 (1 Hz ➔ 10 Min Window)</span>
+          <span class="badge" style="background:var(--accent-rose)">Live Lab</span>
+        </div>
+
+        <div class="fault-lab-container">
+          <div class="fault-controls-panel glass-panel" style="background:var(--bg-surface);">
+            <h4 style="font-size: 0.95rem; margin-bottom: 10px;">1. 選擇注入故障類型：</h4>
+            <div class="fault-type-selector">
+              <button class="fault-btn active" data-fault="stuck">卡值凍結 (Stuck)</button>
+              <button class="fault-btn" data-fault="drift">增益漂移 (Drift)</button>
+              <button class="fault-btn" data-fault="noise">雜訊放大 (Noise)</button>
+            </div>
+
+            <div style="margin-top: 18px;">
+              <div class="control-group" style="margin-bottom: 8px;">
+                <label style="font-size: 0.85rem;">故障強度 / 持續長度：</label>
+                <span class="control-value" id="faultSevVal">1.0x</span>
+              </div>
+              <input type="range" id="faultSevSlider" min="0.5" max="3.0" step="0.1" value="1.0" style="width:100%;">
+            </div>
+
+            <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+              <h4 style="font-size: 0.88rem; margin-bottom: 10px; color: var(--text-accent);">四大模型實時異常評分：</h4>
+              
+              <div style="margin-bottom: 12px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+                  <span>統計基準線 (Baseline Z)</span>
+                  <span style="font-family:var(--font-mono);font-weight:700;">0.95</span>
+                </div>
+                <div style="height:8px;background:var(--bg-input);border-radius:4px;overflow:hidden;">
+                  <div id="scoreBaseline" style="width:95%;height:100%;background:var(--model-baseline);transition:width 0.2s ease;"></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+                  <span>Isolation Forest</span>
+                  <span style="font-family:var(--font-mono);font-weight:700;">0.45</span>
+                </div>
+                <div style="height:8px;background:var(--bg-input);border-radius:4px;overflow:hidden;">
+                  <div id="scoreIF" style="width:45%;height:100%;background:var(--model-iforest);transition:width 0.2s ease;"></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+                  <span>Extended IF (EIF)</span>
+                  <span style="font-family:var(--font-mono);font-weight:700;">0.98</span>
+                </div>
+                <div style="height:8px;background:var(--bg-input);border-radius:4px;overflow:hidden;">
+                  <div id="scoreEIF" style="width:98%;height:100%;background:var(--model-eif);transition:width 0.2s ease;"></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+                  <span>One-Class SVM</span>
+                  <span style="font-family:var(--font-mono);font-weight:700;">1.00</span>
+                </div>
+                <div style="height:8px;background:var(--bg-input);border-radius:4px;overflow:hidden;">
+                  <div id="scoreOCSVM" style="width:100%;height:100%;background:var(--model-ocsvm);transition:width 0.2s ease;"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="fault-chart-panel glass-panel" style="background:var(--bg-surface);">
+            <div class="chart-legend">
+              <div class="legend-item"><span class="legend-color" style="background:rgba(99,102,241,0.6)"></span><span>原始正常訊號 (1 Hz)</span></div>
+              <div class="legend-item"><span class="legend-color" style="background:var(--accent-rose)"></span><span>注入污染訊號 (1 Hz)</span></div>
+              <div class="legend-item"><span class="legend-color" style="background:rgba(244,63,94,0.3)"></span><span>故障時間窗</span></div>
+            </div>
+            <div class="sim-canvas-container" style="height: 310px;">
+              <canvas id="canvasFaultWave" width="600" height="310"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 4: Real Event Acceptance & Insights
+         ========================================================================= -->
+    <section class="tab-content-pane" id="tab-acceptance">
+      <div class="section-header">
+        <div class="section-tag">Ground Truth Verification & Discoveries</div>
+        <h2>真實歷史事件驗收 (5/5 通過) 與重大推翻發現</h2>
+        <p>模型在不使用任何先驗標籤的條件下，獨立重新發現歷史事件：</p>
+      </div>
+
+      <!-- Acceptance Cards Grid -->
+      <div class="acceptance-list" id="acceptanceCardsContainer"></div>
+
+      <!-- 2 Overturned Hypotheses Details -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+        <div class="glass-panel" style="padding: 24px; border-top: 4px solid var(--accent-cyan);">
+          <h3 style="font-size: 1.15rem; margin-bottom: 10px;">💡 推翻發現 1: 2020-09 卡值實為「自然靜風」</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+            原始規劃將 2,291 秒固定值列為感測器異常。實測 1 Hz 資料發現四支風速計剛好停在各自起動門檻（WS_100E 0.000, WS_100W 0.235, WS_69W 0.244, WS_38W 0.247），風向標 360° 亂轉。
+            真正的卡值會卡在任意值，門檻停轉是微風轉不動。QC 加入 <code>maxrun_active</code> 後最長 run 降至 28 秒，徹底避免夏季頻繁誤報。
+          </p>
+        </div>
+
+        <div class="glass-panel" style="padding: 24px; border-top: 4px solid var(--accent-purple);">
+          <h3 style="font-size: 1.15rem; margin-bottom: 10px;">💡 推翻發現 2: 2019-08-26 是「全站四通道校正」</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+            原本被視為只有 WS_100E 單一通道更換。實測日級掃描發現當天 4 個通道起動門檻同步躍變，為整站重新校正與 logger OS 升級。
+            對這類 Regime Change，正規化依 era 分層將其吸收；對不知情的驗收流程，變更點偵測精確以 <strong>0 天誤差</strong> 鎖定 2019-08-26。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 5: Tuning & Engineering
+         ========================================================================= -->
+    <section class="tab-content-pane" id="tab-tuning">
+      <div class="section-header">
+        <div class="section-tag">Hyperparameter Sweep & Empirical Methodology</div>
+        <h2>調參掃描與工程方法論啟示</h2>
+        <p>調參最容易犯的錯誤是<strong>把隨機波動當成參數效果</strong>。本專案先建立種子雜訊基準線，再看真實參數效應：</p>
+      </div>
+
+      <div class="glass-panel" style="padding: 24px; margin-bottom: 28px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 style="font-size:1.15rem;">📈 Isolation Forest 參數敏感度掃描曲線</h3>
+          <select id="tuneParamSelect" style="background:var(--bg-surface-elevated);color:var(--text-primary);padding:6px 12px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.88rem;">
+            <option value="max_samples">max_samples (每棵樹樣本數 - 影響最大)</option>
+            <option value="max_features">max_features (特徵抽樣比例)</option>
+            <option value="n_estimators">n_estimators (樹的數量)</option>
+          </select>
+        </div>
+
+        <div class="sim-canvas-container" style="height: 320px;">
+          <canvas id="canvasTuningSweep" width="800" height="320"></canvas>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;">
+        <div class="glass-panel" style="padding: 20px;">
+          <h4 style="font-size: 1rem; color: var(--accent-teal); margin-bottom: 6px;">1. max_samples：影響巨大 (雜訊的29倍)</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            從 sklearn 預設 256 增加至 65,536，PR-AUC 從 0.180 暴升至 0.503。預設 256 讓樹深只有 8 層，無法切到單特徵稀疏訊號。
+          </p>
+        </div>
+        <div class="glass-panel" style="padding: 20px;">
+          <h4 style="font-size: 1rem; color: var(--accent-amber); margin-bottom: 6px;">2. max_features：預設 1.0 最優且最快</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            原本猜測「抽樣特徵更專精」實測是錯的。調小 (0.2~0.8) 讓關鍵特徵更難被看到。1.0 最快 (6.1s vs 0.8 的 11.3s) 因為跳過抽樣成本。
+          </p>
+        </div>
+        <div class="glass-panel" style="padding: 20px;">
+          <h4 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 6px;">3. n_estimators：加樹買不到準確度</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            50 棵至 600 棵 PR-AUC 變動僅 0.010，完全在種子隨機雜訊內。維持 300 棵僅求分數平穩，改為 100 棵可省 60% 時間。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 6: Figures Gallery
+         ========================================================================= -->
+    <section class="tab-content-pane" id="tab-gallery">
+      <div class="section-header">
+        <div class="section-tag">Experimental Figures & Tables Gallery</div>
+        <h2>完整專案成果圖表庫</h2>
+        <p>點選任一張圖表即可放大瀏覽高解析度細節：</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 7: Knowledge Quiz
+         ========================================================================= -->
+    <section class="tab-content-pane" id="tab-quiz">
+      <div class="section-header" style="text-align: center;">
+        <div class="section-tag">Interactive Knowledge Checkpoint</div>
+        <h2>風塔感測器異常偵測 — 觀念挑戰測驗</h2>
+        <p>挑戰 8 道精選實務考題，檢驗您對本專案物理概念、演算法與工程取捨的理解程度：</p>
+      </div>
+
+      <div class="quiz-container" id="quizContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="imageModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="modalCloseBtn">&times;</button>
+      <h3 id="modalTitle" style="font-size: 1.25rem;"></h3>
+      <div class="modal-img-box">
+        <img id="modalImg" src="" alt="Zoomed Chart">
+      </div>
+      <p id="modalDesc" style="font-size: 0.9rem; color: var(--text-secondary);"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>WTAD (Wind Tower Anomaly Detection) Interactive Educational System</p>
+    <p style="margin-top: 4px; color: var(--text-muted); font-size: 0.78rem;">
+      經濟部標準檢驗局 (BSMI) 離岸測風塔 66 個月無監督異常偵測專案 • 遵循嚴格零修改原專案資產規範
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
